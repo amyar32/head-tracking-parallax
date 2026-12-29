@@ -1,0 +1,179 @@
+.page {
+  --yellow: #ffed30;
+  --edge: clamp(20px, 4.5vw, 96px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #041034;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  text-transform: uppercase;
+}
+
+.stadium, .spotlight, .number, .stripes {
+  position: absolute;
+  transition: transform 280ms ease-out;
+}
+
+.stadium {
+  inset: -2%;
+  z-index: -3;
+  transform: translate(calc(var(--x, 0) * -1.6%), calc(var(--y, 0) * -1.6%));
+}
+
+.stadium img {
+  object-fit: cover;
+  object-position: 48% 35%;
+  filter: blur(2px) brightness(0.68);
+}
+
+.athlete {
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  height: 90%;
+  aspect-ratio: 304 / 692;
+  filter: brightness(1.12) drop-shadow(0 10px 14px #00092399);
+  transform: translate(calc(-50% + var(--x, 0) * 6vw), calc(-50% + var(--y, 0) * 4dvh));
+  transition: transform 160ms ease-out;
+}
+
+.athlete svg {
+  display: block;
+  height: 100%;
+  mask: url("/ronaldo-mask.svg") center / contain no-repeat;
+}
+
+.stadium::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #021039ed, #03184ba6 26%, transparent 43% 56%, #0313449c 74%, #031139e6),
+    linear-gradient(transparent 64%, #001036ed);
+}
+
+/* The light moves farther than the photo to reveal different parts of the crowd. */
+.spotlight {
+  z-index: -2;
+  inset: -40%;
+  background: radial-gradient(ellipse 19% 42% at center, transparent 38%, #03103aae 100%);
+  transform: translate(calc(var(--x, 0) * 10%), calc(var(--y, 0) * 7%));
+}
+
+.number {
+  z-index: -1;
+  right: 7%;
+  top: 50%;
+  font: italic 900 min(54vw, 85dvh)/0.8 Arial, sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 2px #ffed3099;
+  transform: translate(calc(var(--x, 0) * 4vw), calc(-50% + var(--y, 0) * 4vh));
+}
+
+.club, .headline, .player {
+  position: absolute;
+  left: var(--edge);
+}
+
+.club, .player span {
+  font-size: clamp(12px, 1.1vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.club {
+  top: 6%;
+  border-left: 5px solid var(--yellow);
+  padding-left: 12px;
+}
+
+.headline {
+  top: 50%;
+  margin: 0;
+  color: var(--yellow);
+  font: italic 1000 17vw/1 Arial, sans-serif;
+  letter-spacing: -0.035em;
+  transform-origin: left;
+  transform: translate(-2%, -50%) scaleX(0.76) rotate(-6deg);
+  -webkit-text-stroke: 0.025em;
+}
+
+.player {
+  bottom: 6%;
+  font-size: clamp(22px, 2.6vw, 54px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.player span {
+  display: block;
+  margin-top: 8px;
+  color: var(--yellow);
+}
+
+.stripes {
+  right: -5vw;
+  top: -5vh;
+  width: 15vw;
+  height: 23vh;
+  background: repeating-linear-gradient(115deg, var(--yellow) 0 1vw, transparent 1vw 2vw);
+  clip-path: polygon(25% 0, 100% 0, 100% 65%, 0 100%);
+  transform: translate(calc(var(--x, 0) * 4vw), calc(var(--y, 0) * 4vh));
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .athlete { top: 36%; height: min(62%, 174vw); }
+  .stadium::after {
+    background: linear-gradient(90deg, #03133991, transparent 40% 60%, #03133991),
+      linear-gradient(transparent 44%, #001036 97%);
+  }
+
+  .spotlight { background: radial-gradient(ellipse 35% 42%, transparent 40%, #03103a99); }
+  .number { right: 5%; top: 34%; }
+  .headline { top: 74%; font-size: min(35vw, 20dvh); }
+  .player { bottom: 5%; font-size: min(5.5vw, 30px); }
+  .stripes { width: 30vw; height: 15vh; }
+}
+
+.lights, .confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lights {
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 26% 48% at 27% -4%, #fff, #88ceff88 18%, transparent 72%),
+    radial-gradient(ellipse 24% 50% at 78% -5%, #fff, #739bff99 20%, transparent 78%),
+    radial-gradient(ellipse 32% 60% at 53% 55%, #ffdb4d4a, transparent);
+  mix-blend-mode: screen;
+}
+
+.confetti {
+  inset: -6%;
+  z-index: -1;
+  transform: translate(calc(var(--x, 0) * 5vw), calc(var(--y, 0) * 4vh));
+  transition: transform 380ms ease-out;
+}
+
+.confetti i {
+  position: absolute;
+  width: clamp(4px, 0.54vw, 10px);
+  aspect-ratio: 0.42;
+  background: var(--yellow);
+  animation: flutter 4s ease-in-out infinite alternate;
+}
+
+.confetti i:nth-child(3n) { background: #409cff; scale: 1.3; }
+.confetti i:nth-child(4n) { background: white; scale: 0.55; }
+.confetti i:nth-child(5n) { filter: blur(1.5px); scale: 1.7; }
+
+@keyframes flutter {
+  from { translate: -1vw -5vh; transform: rotateX(25deg) rotate(-45deg); }
+  to { translate: 2vw 5vh; transform: rotateX(215deg) rotate(70deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti i { animation: none; }
+}

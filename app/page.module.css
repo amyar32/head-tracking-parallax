@@ -1,0 +1,15 @@
+:global(body):has(.pages) {
+  margin: 0;
+}
+
+.pages {
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+
+.pages > * {
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}

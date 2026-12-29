@@ -1,0 +1,44 @@
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  right: clamp(16px, 4.5vw, 96px);
+  bottom: calc(4svh + env(safe-area-inset-bottom));
+}
+
+.overlay button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #191714;
+  color: #fff7e9;
+  cursor: pointer;
+}
+
+.overlay button:hover {
+  background: #39322b;
+}
+
+.dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  border: 2px solid #191714;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #66e698;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
