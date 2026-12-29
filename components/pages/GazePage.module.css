@@ -1,0 +1,19 @@
+.page {
+  overflow: hidden;
+  background: #110d0b;
+}
+
+.page svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A closer viewer makes the two eyes turn slightly inward. */
+.gaze {
+  transform: translate(
+    calc(var(--gaze-x, 0) * 17px + var(--direction) * var(--convergence, 0) * 2px),
+    calc(var(--gaze-y, 0) * 8px)
+  );
+  transition: transform 95ms ease-out;
+}

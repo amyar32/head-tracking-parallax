@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useRef, useState } from "react";
 import { useFaceTracking } from "./useFaceTracking";
+import { getGazeTarget } from "../lib/mediapipe/gaze";
 
 const clamp = (value) => Math.max(-1, Math.min(1, value));
 export const FacePosition = createContext(null);
@@ -23,6 +24,11 @@ export function useFaceParallax() {
     position.current = nose ? { x, y, points, aspect } : null;
     scene.style.setProperty("--x", x);
     scene.style.setProperty("--y", y);
+
+    const gaze = getGazeTarget(points);
+    scene.style.setProperty("--gaze-x", gaze.x);
+    scene.style.setProperty("--gaze-y", gaze.y);
+    scene.style.setProperty("--convergence", gaze.convergence);
   }, []);
 
   const tracking = useFaceTracking(updatePosition);
